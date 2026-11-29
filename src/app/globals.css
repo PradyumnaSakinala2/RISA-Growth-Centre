@@ -1,0 +1,223 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-main: #F6F4EF;
+  --bg-sidebar: #16232E;
+  --bg-panel: #FFFFFF;
+  --bg-secondary: #EFECE4;
+  --border: #E0DDD4;
+  --accent: #0F766E;
+  --success: #15803D;
+  --warning: #B45309;
+  --danger: #B91C1C;
+  --info: #1E4E79;
+  --text-primary: #16232E;
+  --text-secondary: #475569;
+  --text-muted: #64748B;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg-main);
+  color: var(--text-primary);
+  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  font-size: 14px;
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Tabular numerals for metrics and counts */
+.tabular-nums,
+.font-mono {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum";
+}
+
+/* Subtle scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #D1CEC4;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #B5B1A5;
+}
+
+/* Clean, readable table system */
+.risa-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.risa-table th {
+  background: #F3F1EC;
+  color: #475569;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 9px 12px;
+  text-align: left;
+  border-bottom: 1px solid #E0DDD4;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  white-space: nowrap;
+}
+
+.risa-table td {
+  padding: 9px 12px;
+  border-bottom: 1px solid #EDEAE2;
+  color: #16232E;
+  vertical-align: middle;
+}
+
+.risa-table tbody tr:hover {
+  background: #FAF9F6;
+}
+
+/* Clean panel surface */
+.risa-panel {
+  background: #FFFFFF;
+  border: 1px solid #E0DDD4;
+  border-radius: 6px;
+  box-shadow: 0 1px 2px rgba(22, 35, 46, 0.03);
+}
+
+.risa-panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+  border-bottom: 1px solid #E0DDD4;
+}
+
+/* Clean KPI item */
+.kpi-card {
+  background: #FFFFFF;
+  border: 1px solid #E0DDD4;
+  border-radius: 6px;
+  padding: 14px 16px;
+  transition: border-color 0.15s ease;
+}
+
+.kpi-card:hover {
+  border-color: #C7C3B7;
+}
+
+/* Command palette overlay */
+.cmdk-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(22, 35, 46, 0.45);
+  backdrop-filter: blur(2px);
+  z-index: 999;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding-top: 12vh;
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(3px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fadein {
+  animation: fadeIn 0.15s ease-out;
+}
+
+@keyframes pulse-soft {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.6; }
+}
+
+.animate-pulse-soft {
+  animation: pulse-soft 2s ease-in-out infinite;
+}
+
+@keyframes meridian-ticker-ltr {
+  0% {
+    transform: translateX(-50%);
+  }
+  100% {
+    transform: translateX(0%);
+  }
+}
+
+.meridian-ticker-track {
+  display: flex;
+  width: max-content;
+  animation: meridian-ticker-ltr 55s linear infinite;
+}
+
+.meridian-ticker-wrap:hover .meridian-ticker-track {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-fadein,
+  .animate-pulse-soft,
+  .meridian-ticker-track {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* Leaflet map customizations for clean executive theme */
+.leaflet-container {
+  background: #E5E3DF;
+  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Roboto, sans-serif;
+}
+
+.leaflet-popup-content-wrapper {
+  background: #FFFFFF;
+  color: #16232E;
+  border: 1px solid #E0DDD4;
+  border-radius: 6px;
+  box-shadow: 0 4px 16px rgba(22, 35, 46, 0.12);
+}
+
+.leaflet-popup-tip {
+  background: #FFFFFF;
+}
+
+.meridian-city-pill-wrapper {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+.meridian-map-tooltip {
+  background: #FFFFFF !important;
+  border: 1px solid #CBD5E1 !important;
+  border-radius: 6px !important;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.12) !important;
+  padding: 6px 8px !important;
+}
