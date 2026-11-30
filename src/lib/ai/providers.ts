@@ -412,6 +412,11 @@ async function runGroqProvider(
           citations: mergeCitations([...allCitations, ...localFallback.citations]),
           proposedExecutions: allProposals.length > 0 ? allProposals : localFallback.proposedExecutions,
           toolsCalled: toolsCalled.length > 0 ? toolsCalled : localFallback.toolsCalled,
+          // Never swap engines silently: the reader must be able to tell that
+          // the deterministic engine wrote this, and why.
+          degradedReason: `${activeModel} returned an empty message (finish_reason: ${
+            choice.finish_reason || "unknown"
+          }) — answered with the deterministic live-tool engine.`,
         };
       }
       return {
@@ -817,9 +822,14 @@ function runLocalToolOrchestrator(
 
   // Domain guardrail for unrelated off-topic questions
   const offTopicSignals = /(weather|recipe|movie|cricket score|poem|joke|python homework|bitcoin price)/i;
+  // A keyword blocklist can never enumerate general knowledge ("who is the PM of
+  // India" slipped straight through and triggered a sponsor search). Catch
+  // encyclopaedic question shapes explicitly as well.
+  const generalKnowledgeSignals =
+    /\b(prime minister|president|chief minister|\bpm of\b|capital of|population of|who invented|who discovered|who wrote|who won|how old is|distance between|translate|define |meaning of|square root|solve |temperature in)\b/i;
   const domainSignals =
     /(sponsor|alumni|deal|cash|target|invoice|receipt|reconcil|strateg|task|team|meeting|calendar|permission|noc|fest|meridian|campusfest|carnival|pronight|pro-night|excel|dataset|pipeline|overdue|workload|cred|zepto|pepsi|red bull|tata|flipkart|hdfc|amul|assign|reassign|schedule|why|focus|tomorrow|priority)/i;
-  if (offTopicSignals.test(q) && !domainSignals.test(q)) {
+  if ((offTopicSignals.test(q) || generalKnowledgeSignals.test(q)) && !domainSignals.test(q)) {
     return {
       reply:
         "Meridian AI is focused on MERIDIAN's sponsorship growth, sponsor intelligence, alumni referrals, financials, permissions, and team operations. Ask me about deals, collections, teammate workload, or Sponsor Dataset.xlsx records.",
